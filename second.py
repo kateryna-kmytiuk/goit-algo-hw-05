@@ -7,7 +7,7 @@ def generator_numbers(text: str):
     Шукає всі дійсні числа, що записані без помилок
     і чітко відокремлені пробілами з обох боків
     """
-    pattern = r'\s([+-]?\d+\.\d+)\s'
+    pattern = r' ([+-]?\d+\.\d+) '
     for num in re.findall(pattern, text):
         yield float(num)
 

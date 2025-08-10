@@ -1,12 +1,6 @@
 from functools import wraps
 
 
-def parse_input(user_input):
-    cmd, *args = user_input.split()
-    cmd = cmd.strip().lower()
-    return cmd, *args
-
-
 def input_error(func):
     @wraps(func)
     def inner(*args, **kwargs):
@@ -19,6 +13,13 @@ def input_error(func):
         except IndexError:
             return "Enter user name."
     return inner
+
+
+@input_error
+def parse_input(user_input):
+    cmd, *args = user_input.split()
+    cmd = cmd.strip().lower()
+    return cmd, *args
 
 
 @input_error
